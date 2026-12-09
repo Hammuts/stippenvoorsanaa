@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Voor Sanaa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Unbounded:wght@700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: teder, speels, één verrassing
+   IDEA een stippenkamer van Kusama: alles is een stip, stippen raken elkaar nooit
+   PICTURE bordeaux veld met lichtblauwe stippen die om één reuzenstip met het gedicht heen stromen
+   COLOUR bordeaux #7b1732, lichtblauw #a8d5f2, wit #fffdfb, inkt #2b0b16, goud voor de hanger
+   TYPE Instrument Serif (gedicht, felicitatie, slot) + Figtree (mails)
+   LAYOUT laptop en telefoon gelijk: stippenveld schermvullend, dan één kolom mails aan een stippellijn */
+:root{color-scheme:light;--bur:#7b1732;--blue:#a8d5f2;--blue2:#d9eefb;--paper:#fffdfb;--ink:#2b0b16;--soft:#6e4b56}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;letter-spacing:0;text-wrap:balance}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:100svh;background:var(--bur);display:grid;place-items:center;padding:max(48px,env(safe-area-inset-top)) 16px 96px;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero circle{animation:pop .7s cubic-bezier(.2,.9,.3,1.25) both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}}
+.moon{--d:min(90vw,540px,82svh);position:relative;width:var(--d);height:var(--d);border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;padding:calc(var(--d) * .12)}
+.moon>div{width:100%}
+.poem{margin:0;font-style:italic;font-size:clamp(21px,5.6vw,28px);line-height:1.38;color:var(--ink)}
+.poem p{margin:0}
+.wish{margin:clamp(14px,3.4vw,26px) 0 0;font-size:clamp(32px,8.6vw,50px);line-height:1.02;color:var(--bur)}
+.from{margin:10px 0 0;font-style:italic;font-size:clamp(19px,4.6vw,23px);color:var(--soft)}
+.down{position:absolute;bottom:max(22px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:7px;color:var(--paper);text-decoration:none;font-size:14px}
+.down span{padding:4px 12px}
+.down i{display:block;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.down i:nth-child(3){width:7px;height:7px}.down i:nth-child(4){width:5px;height:5px}
+</style>
+<header class="hero">
+  <svg id="field" aria-hidden="true"></svg>
+  <div class="moon" id="moon">
+    <div>
+      <div class="poem serif">
+        <p>Zoveel stippen in de spiegels</p>
+        <p>Begin en eind al even kwijt</p>
+        <p>Allemaal daar met een reden</p>
+        <p>Maar die ene hoort bij mij</p>
+      </div>
+    </div>
+  </div>
+  <a class="down" id="down" href="#mails"><span>Lees verder</span><i></i><i></i><i></i></a>
+</header>
+
+<style>
+.net{height:56px;background-color:var(--blue);background-image:radial-gradient(circle,var(--bur) 9px,transparent 10px);background-size:34px 34px;background-position:center}
+.thread{padding:clamp(44px,7vw,88px) max(5vw,16px,env(safe-area-inset-left)) 48px;background-color:var(--paper);background-image:radial-gradient(circle,var(--blue2) 3px,transparent 3.5px);background-size:22px 22px}
+.list{list-style:none;margin:0 auto;padding:0;max-width:680px;position:relative}
+.list::before{content:"";position:absolute;left:9px;top:40px;bottom:40px;border-left:4px dotted var(--bur)}
+.mail{position:relative;padding-left:44px;margin-bottom:30px}
+.mail:last-child{margin-bottom:0}
+.mail::before{content:"";position:absolute;left:0;top:36px;width:22px;height:22px;border-radius:50%;background:var(--bur);box-shadow:0 0 0 5px var(--paper)}
+.card{background:var(--paper);border-radius:28px;padding:24px clamp(18px,4vw,32px) 26px;border:2px solid var(--bur)}
+.mail.nick .card{background:var(--blue2);border-color:var(--blue)}
+.who{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.av{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,Figtree,sans-serif;font-weight:700;font-size:18px;color:var(--paper);background:var(--bur)}
+.nick .av{background:var(--ink);color:var(--blue)}
+.who b{display:block;font-weight:600;line-height:1.3}
+.who span{display:block;font-size:14px;color:var(--soft);line-height:1.3}
+.card p{margin:0 0 .8em}
+.card p:last-child{margin:0}
+.sig{margin-top:16px!important;padding-top:14px;border-top:2px dotted color-mix(in srgb,var(--bur) 40%,transparent);font-size:15px;color:var(--soft)}
+.sig em{display:block;color:var(--bur)}
+@media(max-width:600px){.mail{padding-left:34px}.list::before{left:7px}.mail::before{width:18px;height:18px;top:38px}.card{border-radius:22px}}
+</style>
+<div class="net" aria-hidden="true"></div>
+<main class="thread" id="mails">
+  <ol class="list" id="list"></ol>
+</main>
+
+<style>
+.end{background:var(--bur);color:var(--paper);padding:0 16px max(56px,env(safe-area-inset-bottom));display:grid;justify-items:center;text-align:center}
+.end svg{width:min(84vw,360px);height:auto;display:block}
+.end h2{margin:6px 0 0;font-size:clamp(34px,8vw,48px);line-height:1.05}
+.end p{margin:12px auto 0;max-width:30em;font-style:italic;font-size:clamp(20px,4.8vw,24px);line-height:1.4;color:var(--blue)}
+.end .from{margin-top:22px;font-size:clamp(19px,4.6vw,23px)}
+.end .wish{margin:6px auto 0;max-width:none;font-style:normal;font-size:clamp(38px,9vw,60px);line-height:1.02;color:var(--paper)}
+</style>
+<footer class="end">
+  <svg id="pendant" viewBox="0 0 300 250" role="img" aria-label="Gouden hanger met vier gehamerde schijfjes"></svg>
+  <h2 class="wish serif">Gefeliciteerd liefje.</h2>
+  <p class="serif">Je stippen zijn in de maak.</p>
+  <p class="from serif">Liefs, Nick</p>
+</footer>
+
+<script>
+{
+  const mails = [
+    {who:"nick", name:"Nick", meta:"aan Charlotte Wooning", body:[
+      "Goedemorgen,",
+      "Mijn vriendin is binnenkort jarig en gister benoemde ze dat ze de Yayoi Kusama hanger heel mooi vond! Deze wil ik haar graag als verrassing cadeau doen, maar ik zie dat hij volledig uitverkocht is.",
+      "Komt deze wel weer beschikbaar en zo ja, wanneer? Of is er wellicht nog voorraad in de winkel? Ik woon zelf in Rotterdam, dus zou even langs kunnen wippen. Het gaat specifiek om de hanger met vier (kleine) bolletjes.",
+      "Ik hoor het graag! Ze gaat jullie waarschijnlijk zelf ook mailen haha."],
+      sig:["Met vriendelijke groet,","Nick"]},
+    {who:"claire", name:"Claire", meta:"Charlotte Wooning", body:[
+      "Hi Nick,",
+      "Bedankt voor je bericht. Wat leuk dat je deze hanger wilt geven!",
+      "Ze zijn inderdaad uitverkocht, maar ik heb het even aan de smid nagevraagd en ze kan er eventueel nog 1 maken. Houdt er wel rekening mee dat de hanger altijd net iets anders zal worden omdat het handwerk is.",
+      "Als je de hanger wil bestellen dan hoor ik het graag en maak ik een order aan. Het is helaas niet mogelijk om de hanger dan vooraf eerst nog te zien.",
+      "Wat wil je dat ik tegen je vriendin zeg als ze ons zelf ook mailt hierover?",
+      "Ik hoor het graag, alvast bedankt!"],
+      sig:["Met vriendelijke groet,","Claire"], tag:true},
+    {who:"nick", name:"Nick", meta:"aan Charlotte Wooning", body:[
+      "Hi Claire,",
+      "Dank voor je snelle reactie!",
+      "Dat zou heel fijn zijn. Dan zou ik er bij deze graag 1 willen bestellen (de kleine versie van die met vier bollen).",
+      "Mocht ze in de tussentijd mailen, dan kun je haar misschien zeggen dat jullie pas na de feestdagen weer nieuwe voorraad krijgen. Ze is aankomende donderdag jarig, dus het is even overbruggen tot dan. Ik begrijp dat ik de bestelling nog niet heb dan, maar ik vertel haar dan wel dat ze hem van mij krijgt. Haar naam is Sanaa. :-)",
+      "Nogmaals veel dank en ik zie de order wel tegemoet komen."],
+      sig:["Groeten,","Nick"]},
+    {who:"claire", name:"Claire", meta:"Charlotte Wooning", body:[
+      "Hi Nick,",
+      "Wat leuk! Ik maak een order voor je aan. Deze ontvang je straks per mail.",
+      "En mocht Sanaa ons mailen, dan zal ik zeggen dat deze hangers eenmalig gemaakt zijn (wat eigenlijk ook zo is 😉).",
+      "We proberen de hanger zo snel mogelijk af te hebben. Ik laat het je weten als de hanger bij ons klaarligt om op te halen.",
+      "Fijne dag!"],
+      sig:["Met vriendelijke groet,","Claire"], tag:true}
+  ];
+  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("list").innerHTML = mails.map(m => `
+    <li class="mail ${m.who}">
+      <article class="card">
+        <div class="who"><div class="av">${m.name[0]}</div><div><b>${esc(m.name)}</b><span>${esc(m.meta)}</span></div></div>
+        ${m.body.map(p => `<p>${esc(p)}</p>`).join("")}
+        <p class="sig">${m.sig.map(esc).join("<br>")}${m.tag ? "<em>Charlotte Wooning &amp; co · everyday is a day to be beautiful</em>" : ""}</p>
+      </article>
+    </li>`).join("");
+
+  const svg = document.getElementById("field");
+  const moon = document.getElementById("moon");
+  const down = document.getElementById("down");
+  let seed = 1;
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    seed = 20261210;
+    const box = svg.getBoundingClientRect();
+    const mr = moon.getBoundingClientRect(), dr = down.getBoundingClientRect();
+    const blockers = [
+      {x: mr.left - box.left + mr.width / 2, y: mr.top - box.top + mr.height / 2, r: mr.width / 2 + 10},
+      {x: dr.left - box.left + dr.width / 2, y: dr.top - box.top + dr.height / 2, r: Math.max(dr.width, dr.height) / 2 + 4}
+    ];
+    const rMax = Math.min(W, H) * 0.12, rMin = 3.5;
+    const tries = Math.round(W * H / 45);
+    const dots = [];
+    for (let i = 0; i < tries; i++) {
+      const t = i / tries;
+      const r = rMin + (rMax - rMin) * (1 - t) ** 3.2;
+      const x = -r * .5 + rnd() * (W + r), y = -r * .5 + rnd() * (H + r);
+      const gap = 4 + r * .22;
+      let ok = true;
+      for (const b of blockers) if (Math.hypot(x - b.x, y - b.y) < b.r + r + gap * 1.4) { ok = false; break; }
+      if (ok) for (const d of dots) {
+        if (Math.hypot(x - d.x, y - d.y) < r + d.r + gap + d.r * .22) { ok = false; break; }
+      }
+      if (ok) dots.push({x, y, r, w: rnd() < .1});
+    }
+    const c = blockers[0];
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.innerHTML = dots.map(d => {
+      const delay = Math.hypot(d.x - c.x, d.y - c.y) / Math.hypot(W, H) * 1.4;
+      return `<circle cx="${d.x.toFixed(1)}" cy="${d.y.toFixed(1)}" r="${d.r.toFixed(1)}" fill="${d.w ? "#fffdfb" : "#a8d5f2"}" style="animation-delay:${delay.toFixed(2)}s"/>`;
+    }).join("");
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+
+  const blob = (cx, cy, rx, ry, s) => {
+    let p = "";
+    for (let k = 0; k <= 120; k++) {
+      const a = k / 120 * Math.PI * 2;
+      const w = 1 + .015 * Math.sin(2 * a + s);
+      p += (k ? "L" : "M") + (cx + rx * w * Math.cos(a)).toFixed(2) + " " + (cy + ry * w * Math.sin(a)).toFixed(2);
+    }
+    return p + "Z";
+  };
+  const discs = [
+    {x:158, y:106, rx:15, ry:14.5, s:1.1},
+    {x:128, y:138, rx:25, ry:23, s:2.4},
+    {x:182, y:138, rx:28, ry:26, s:4.0},
+    {x:150, y:180, rx:24, ry:26, s:5.3}
+  ];
+  const chain = (d) => `<path d="${d}" fill="none" stroke="#7a5a1c" stroke-width="3.2" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#e9cb7f" stroke-width="2.4" stroke-dasharray="4.5 2" stroke-linecap="round"/>`;
+  document.getElementById("pendant").innerHTML = `
+    <defs>
+      <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8f6a22"/><stop offset=".45" stop-color="#c99d45"/><stop offset=".85" stop-color="#fbe9b0"/><stop offset="1" stop-color="#fff7d8"/>
+      </linearGradient>
+      <radialGradient id="face" cx=".35" cy=".3" r=".85">
+        <stop offset="0" stop-color="#f7e3ad"/><stop offset=".55" stop-color="#dcb66a"/><stop offset="1" stop-color="#b48a3b"/>
+      </radialGradient>
+      <linearGradient id="wire" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fff2c2"/><stop offset=".5" stop-color="#d6ae5c"/><stop offset="1" stop-color="#8f6a22"/>
+      </linearGradient>
+      <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="2" seed="7" result="n"/>
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 .42  0 0 0 0 .3  0 0 0 0 .08  0 0 0 1.1 -.45" result="d"/>
+        <feComposite in="d" in2="SourceGraphic" operator="in" result="d2"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="d2"/></feMerge>
+      </filter>
+      <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+        <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2b0b16" flood-opacity=".45"/>
+      </filter>
+    </defs>
+    ${chain("M6 0 C 50 34, 110 44, 156 34")}
+    ${chain("M172 34 C 210 44, 252 34, 294 0")}
+    <g filter="url(#shadow)">
+      <ellipse cx="164" cy="56" rx="12" ry="22" transform="rotate(8 164 56)" fill="none" stroke="url(#wire)" stroke-width="4.5"/>
+      <ellipse cx="164" cy="56" rx="12" ry="22" transform="rotate(8 164 56)" fill="none" stroke="#fff4cc" stroke-width="1" stroke-dasharray="14 60" stroke-dashoffset="-8" opacity=".9"/>
+      <circle cx="160" cy="84" r="6.5" fill="none" stroke="url(#wire)" stroke-width="3.5"/>
+      ${discs.map(d => `<path d="${blob(d.x, d.y, d.rx, d.ry, d.s)}" fill="url(#rim)"/>`).join("")}
+      <g filter="url(#grain)">
+        ${discs.map(d => `<path d="${blob(d.x - .5, d.y - 1.6, d.rx - 3.6, d.ry - 3.8, d.s)}" fill="url(#face)"/>`).join("")}
+      </g>
+      ${discs.map(d => `<ellipse cx="${d.x - d.rx * .35}" cy="${d.y - d.ry * .4}" rx="${d.rx * .28}" ry="${d.ry * .14}" transform="rotate(-25 ${d.x - d.rx * .35} ${d.y - d.ry * .4})" fill="#fffaf0" opacity=".35"/>`).join("")}
+    </g>`;
+}
+</script>
+</body>
+</html>
